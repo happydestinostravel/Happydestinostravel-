@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Destinos Travel</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f4f7fb;
+color:#18345f;
+}
+
+header{
+background:linear-gradient(135deg,#0d2f67,#c9a646);
+padding:50px 20px;
+text-align:center;
+}
+
+.logo-box{
+background:white;
+display:inline-block;
+padding:20px;
+border-radius:24px;
+box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.logo-box img{
+width:360px;
+max-width:95%;
+}
+
+.sub{
+margin-top:20px;
+font-size:20px;
+color:#fff;
+font-weight:bold;
+}
+
+section{
+max-width:1050px;
+margin:auto;
+padding:40px 20px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+border-top:6px solid #c9a646;
+}
+
+h2{
+color:#0d2f67;
+margin-bottom:25px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-bottom:7px;
+}
+
+input,select,textarea{
+width:100%;
+padding:14px;
+margin-bottom:16px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+button{
+background:linear-gradient(90deg,#0d2f67,#c9a646);
+border:none;
+color:white;
+padding:18px 30px;
+font-size:18px;
+border-radius:12px;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+}
+
+button:hover{
+opacity:.95;
+}
+
+.center{
+text-align:center;
+}
+
+footer{
+margin-top:40px;
+background:#0d2f67;
+color:#ffd86b;
+padding:22px;
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo-box">
+<!-- reemplaza por tu imagen -->
+<img src="logo.png" alt="Happy Destinos Travel">
+</div>
+
+<div class="sub">
+Reservas • Turismo • Cotizaciones
+</div>
+
+</header>
+
+<section>
+
+<div class="card">
+
+<h2>Formulario de Pre-Reserva</h2>
+
+<form id="formulario">
+
+<div class="grid">
+
+<div>
+<label>Nombre Completo</label>
+<input id="nombre">
+</div>
+
+<div>
+<label>Dirección</label>
+<input id="direccion">
+</div>
+
+<div>
+<label>Teléfono</label>
+<input id="telefono">
+</div>
+
+<div>
+<label>Correo</label>
+<input id="correo">
+</div>
+
+<div>
+<label>Destino</label>
+<input id="destino">
+</div>
+
+<div>
+<label>Fecha de Viaje</label>
+<input id="fecha" type="date">
+</div>
+
+<div>
+<label>Localizador</label>
+<input id="localizador">
+</div>
+
+<div>
+<label>Hotel</label>
+<input id="hotel">
+</div>
+
+<div>
+<label>Régimen</label>
+<select id="regimen">
+<option>Solo alojamiento</option>
+<option>Desayuno incluido</option>
+<option>Media pensión</option>
+<option>Todo incluido</option>
+</select>
+</div>
+
+<div>
+<label>Número viajeros</label>
+<input id="viajeros">
+</div>
+
+<div>
+<label>Saldo restante</label>
+<input id="saldo">
+</div>
+
+</div>
+
+<label>Acompañantes</label>
+<textarea id="acompanantes"></textarea>
+
+<label>Observaciones</label>
+<textarea id="obs"></textarea>
+
+<div class="center">
+<button type="button" onclick="generarPDF()">
+Generar PDF y Enviar por WhatsApp
+</button>
+</div>
+
+</form>
+
+</div>
+
+</section>
+
+<footer>
+© Happy Destinos Travel 2026
+</footer>
+
+
+<script>
+
+async function generarPDF(){
+
+const { jsPDF } = window.jspdf;
+const doc = new jsPDF();
+
+doc.setFontSize(22);
+doc.setTextColor(13,47,103);
+doc.text("HAPPY DESTINOS TRAVEL",20,20);
+
+doc.setFontSize(16);
+doc.setTextColor(201,166,70);
+doc.text("FORMATO DE PRE-RESERVA",20,32);
+
+doc.setDrawColor(201,166,70);
+doc.line(20,38,190,38);
+
+let y=55;
+
+function campo(t,v){
+doc.setTextColor(13,47,103);
+doc.text(t+":",20,y);
+
+doc.setTextColor(60,60,60);
+doc.text(String(v||""),70,y);
+
+y+=12;
+}
+
+campo("Nombre",nombre.value);
+campo("Direccion",direccion.value);
+campo("Telefono",telefono.value);
+campo("Correo",correo.value);
+campo("Destino",destino.value);
+campo("Fecha",fecha.value);
+campo("Localizador",localizador.value);
+campo("Hotel",hotel.value);
+campo("Regimen",regimen.value);
+campo("Viajeros",viajeros.value);
+campo("Acompañantes",acompanantes.value);
+campo("Saldo",saldo.value);
+campo("Observaciones",obs.value);
+
+doc.save("PreReserva_HappyDestinos.pdf");
+
+
+let mensaje=
+"Hola, acabo de generar la pre-reserva en PDF y la adjunto por este medio.";
+
+window.open(
+"https://wa.me/573147472519?text="+encodeURIComponent(mensaje),
+"_blank"
+);
+
+}
+</script>
+
+</body>
+</html>
